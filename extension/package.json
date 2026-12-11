@@ -1,0 +1,171 @@
+{
+  "name": "agy-mobile",
+  "displayName": "AGY Mobile",
+  "description": "Self-hosted, end-to-end encrypted mobile companion bridge for Antigravity IDE.",
+  "version": "0.0.1",
+  "publisher": "hunterrockmedya",
+  "license": "AGPL-3.0-only",
+  "icon": "assets/logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hunterrockmedya/agy-mobile.git"
+  },
+  "homepage": "https://github.com/hunterrockmedya/agy-mobile#readme",
+  "bugs": {
+    "url": "https://github.com/hunterrockmedya/agy-mobile/issues"
+  },
+  "galleryBanner": {
+    "color": "#0A0B0D",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "agy",
+    "mobile",
+    "cascade",
+    "remote",
+    "e2ee"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agy-mobile-view",
+          "title": "AGY Mobile",
+          "icon": "assets/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agy-mobile-view": [
+        {
+          "type": "webview",
+          "id": "agyMobile.sidebar",
+          "name": "Pairing & Status",
+          "icon": "assets/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agyMobile.start",
+        "title": "AGY Mobile: Start Bridge",
+        "icon": "$(play)"
+      },
+      {
+        "command": "agyMobile.stop",
+        "title": "AGY Mobile: Stop Bridge",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "agyMobile.restart",
+        "title": "AGY Mobile: Restart Bridge",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "agyMobile.copyRoomCode",
+        "title": "AGY Mobile: Copy Room Code",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "agyMobile.copyPairingLink",
+        "title": "AGY Mobile: Copy Pairing Link",
+        "icon": "$(link)"
+      },
+      {
+        "command": "agyMobile.openWebApp",
+        "title": "AGY Mobile: Open Mobile Web App",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "agyMobile.regenerateCredentials",
+        "title": "AGY Mobile: Rotate Room & E2EE Key",
+        "icon": "$(key)"
+      },
+      {
+        "command": "agyMobile.diagnostics",
+        "title": "AGY Mobile: Diagnose Connection",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "agyMobile.showCredentials",
+        "title": "AGY Mobile: Show Connection & Credentials",
+        "icon": "$(device-mobile)"
+      }
+    ],
+    "configuration": {
+      "title": "AGY Mobile",
+      "properties": {
+        "agyMobile.serverUrl": {
+          "type": "string",
+          "default": "https://agymobile.cv",
+          "description": "URL of your self-hosted AGY Mobile relay & PWA server (e.g. https://agymobile.cv or http://localhost:8787)"
+        },
+        "agyMobile.accessToken": {
+          "type": "string",
+          "default": "",
+          "description": "Optional ACCESS_TOKEN configured on your private AGY Mobile server (leave blank for public servers)"
+        },
+        "agyMobile.deviceName": {
+          "type": "string",
+          "default": "",
+          "description": "Friendly PC name shown in the mobile app (defaults to machine hostname)"
+        },
+        "agyMobile.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the AGY Mobile bridge when the IDE launches"
+        },
+        "agyMobile.idleTimeoutMinutes": {
+          "type": "number",
+          "default": 0,
+          "description": "Automatically disconnect bridge after N minutes when no mobile device is connected (0 = disabled)"
+        },
+        "agyMobile.ideInactivitySleepHours": {
+          "type": "number",
+          "default": 0,
+          "description": "Auto-sleep the bridge after N hours of IDE and agent inactivity (0 = disabled, stays connected 24/7)"
+        },
+        "agyMobile.pushPrivacyMode": {
+          "type": "string",
+          "enum": [
+            "private",
+            "detailed"
+          ],
+          "default": "private",
+          "description": "Controls how much detail Web Push notifications include: 'private' hides task titles and replies from the relay server; 'detailed' includes conversation titles."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc --noEmit -p tsconfig.json && npx esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "package": "npm run build && npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "dependencies": {
+    "@agy-mobile/shared": "*",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/qrcode": "^1.5.5",
+    "@types/vscode": "^1.80.0",
+    "@types/ws": "^8.5.14",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}

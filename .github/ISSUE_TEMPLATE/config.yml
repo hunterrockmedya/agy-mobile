@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/hunterrockmedya/agy-mobile/security/advisories/new
+    about: Please report security vulnerabilities privately instead of opening a public issue.
+  - name: Documentation & Setup Guide
+    url: https://github.com/hunterrockmedya/agy-mobile#readme
+    about: Check the README for quick start, Docker self-hosting, and troubleshooting steps.

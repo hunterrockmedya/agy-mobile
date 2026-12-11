@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0B0D"/>
+      <stop offset="100%" stop-color="#141824"/>
+    </linearGradient>
+    <linearGradient id="gl" x1="12" y1="54" x2="38" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="gr" x1="28" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#334155" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M15 50C18.5 34 25.5 14 33 11.5C35.8 10.6 38.2 12.8 36.6 16.2C31.2 27.6 25.5 39.8 22.8 50.5C21.8 54 14.2 53.5 15 50Z" fill="url(#gl)"/>
+  <path d="M31.5 19.5C37.5 26 44 37.5 48.8 49.5C50.2 53 43.2 54.5 41.2 50.4C37.4 42.4 33.2 33.8 28.5 26.8C26.5 23.8 29.2 17.5 31.5 19.5Z" fill="url(#gr)" opacity="0.94"/>
+  <circle cx="32" cy="40.5" r="4" fill="#F8FAFC"/>
+  <circle cx="32" cy="40.5" r="2.2" fill="#38BDF8"/>
+</svg>

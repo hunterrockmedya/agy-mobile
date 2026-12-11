@@ -1,0 +1,24 @@
+{
+  "name": "agy-mobile-monorepo",
+  "private": true,
+  "version": "0.2.0",
+  "description": "AGY Mobile - Self-hosted E2EE mobile companion for Antigravity IDE",
+  "workspaces": [
+    "shared",
+    "web",
+    "extension"
+  ],
+  "scripts": {
+    "build:shared": "npm -w @agy-mobile/shared run build",
+    "build:server": "cd server && go build -o agy-server .",
+    "build:web": "npm -w @agy-mobile/web run build",
+    "build:extension": "npm -w agy-mobile run build",
+    "build": "npm run build:shared && npm run build:web && npm run build:extension",
+    "test": "npm -w @agy-mobile/shared run test",
+    "test:server": "cd server && go test -v ./...",
+    "dev:server": "cd server && go run .",
+    "dev:web": "npm -w @agy-mobile/web run dev",
+    "package:extension": "npm run build:shared && npm -w agy-mobile run package",
+    "generate:icons": "node scripts/generate-icons.mjs"
+  }
+}

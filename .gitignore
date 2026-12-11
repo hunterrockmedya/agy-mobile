@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.vsix
+*.tsbuildinfo
+.env
+data/
+.DS_Store
+*.log
+server/agy-server
+server/agy-server.exe

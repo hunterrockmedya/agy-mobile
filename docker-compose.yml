@@ -1,0 +1,30 @@
+services:
+  agy-mobile:
+    image: ghcr.io/hunterrockmedya/agy-mobile:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agy-mobile
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${PORT:-8787}:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8787"
+      HOST: "0.0.0.0"
+      DATA_DIR: "/data"
+      WEB_DIST_DIR: "/app/web/dist"
+    volumes:
+      - agy_data:/data
+
+volumes:
+  agy_data:

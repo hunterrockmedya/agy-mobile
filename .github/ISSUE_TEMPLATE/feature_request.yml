@@ -1,0 +1,35 @@
+name: Feature Request
+description: Suggest a new feature or improvement for AGY Mobile
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - IDE Extension
+        - Web PWA
+        - Relay Server (Docker / Go)
+        - General
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: What problem or workflow gap would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the behavior, command, or UI you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional Context (Optional)
+      description: Screenshots, mockups, or alternative ideas.
